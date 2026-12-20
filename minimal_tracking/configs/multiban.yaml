@@ -1,0 +1,47 @@
+BACKBONE:
+  TYPE: mobilenetv3_small_v3
+  KWARGS:
+    used_layers:
+    - 8
+    - 9
+ADJUST:
+  ADJUST: true
+  TYPE: AdjustAllLayer
+  KWARGS:
+    in_channels:
+    - 48
+    - 96
+    out_channels:
+    - 96
+    - 96
+    identity_if_same: true
+    crop: false
+BAN:
+  BAN: true
+  TYPE: MultiBAN
+  KWARGS:
+    in_channels: 96
+    out_channels: 96
+    num_branches: 2
+    cls_init_logits:
+    - -0.7
+    - 0.7
+    loc_init_logits:
+    - -0.7
+    - 0.7
+    fusion_temperature: 1.0
+    loc_fusion_mode: linear
+    loc_fusion_epsilon: 1.0e-06
+    equal_fusion_warmup_epochs: 0
+POINT:
+  STRIDE: 16
+TRACK:
+  TYPE: NanoTracker
+  WINDOW_INFLUENCE: 0.455
+  PENALTY_K: 0.138
+  LR: 0.348
+  EXEMPLAR_SIZE: 127
+  INSTANCE_SIZE: 255
+  BASE_SIZE: 7
+  CONTEXT_AMOUNT: 0.5
+  OUTPUT_SIZE: 15

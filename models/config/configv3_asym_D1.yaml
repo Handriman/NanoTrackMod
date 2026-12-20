@@ -1,0 +1,111 @@
+META_ARC: "asym_nanotrack_ban_d1"
+
+BACKBONE:
+    TYPE: "mobilenetv3_small_v3_asym"
+    KWARGS:
+        used_layers: [4]
+        query_dim: 32
+        num_heads: 4
+        alpha_init: 0.1
+        qk_init_scale: 0.1
+        qk_lr_mult: 0.1
+        alpha_lr_mult: 0.01
+    # D1 starts only from ImageNet weights.  The differential loader rejects
+    # any checkpoint incompatibility beyond mod8/mod9.
+    PRETRAINED: './models/pretrained/mobilenetv3_small_1.0.pth'
+    TRAIN_LAYERS: ['features']
+    TRAIN_EPOCH: 10
+    LAYERS_LR: 0.1
+
+ADJUST:
+    ADJUST: True
+    TYPE: 'AdjustLayer'
+    KWARGS:
+        in_channels: 96
+        out_channels: 96
+
+BAN:
+    BAN: True
+    TYPE: DepthwiseBAN
+    KWARGS:
+        in_channels: 96
+        out_channels: 96
+
+CUDA: True
+
+POINT:
+    STRIDE: 16
+
+TRACK:
+    TYPE: 'NanoTracker'
+    WINDOW_INFLUENCE: 0.455
+    PENALTY_K: 0.138
+    LR: 0.348
+    EXEMPLAR_SIZE: 127
+    INSTANCE_SIZE: 255
+    BASE_SIZE: 7
+    CONTEXT_AMOUNT: 0.5
+    OUTPUT_SIZE: 15
+
+TRAIN:
+    EPOCH: 60
+    START_EPOCH: 0
+    BATCH_SIZE: 64
+    NUM_WORKERS: 8
+    AMP: True
+    CUDNN_BENCHMARK: True
+    NON_BLOCKING: True
+    TENSORBOARD_INTERVAL: 100
+    TIMING_INTERVAL: 100
+    BASE_LR: 0.005
+    CLS_WEIGHT: 1.0
+    LOC_WEIGHT: 1.0
+    NUM_CONVS: 4
+    BASE_SIZE: 7
+    OUTPUT_SIZE: 15
+    RESUME: ''
+    PRETRAINED: ''
+    BASELINE_PRETRAINED: ''
+    LOG_DIR: './logs/asym_nanotrack_ban_D1'
+    SNAPSHOT_DIR: './models/snapshot/asym_nanotrack_ban_D1'
+
+    LR:
+        TYPE: 'log'
+        KWARGS:
+            start_lr: 0.005
+            end_lr: 0.0005
+    LR_WARMUP:
+        TYPE: 'step'
+        EPOCH: 5
+        KWARGS:
+            start_lr: 0.001
+            end_lr: 0.005
+            step: 1
+
+DATASET:
+    NAMES:
+    - 'GOT'
+    VIDEOS_PER_EPOCH: 400000
+
+    TEMPLATE:
+        SHIFT: 4
+        SCALE: 0.05
+        BLUR: 0.0
+        FLIP: 0.0
+        COLOR: 1.0
+
+    SEARCH:
+        SHIFT: 64
+        SCALE: 0.18
+        BLUR: 0.2
+        FLIP: 0.0
+        COLOR: 1.0
+
+    NEG: 0.2
+    GRAY: 0.0
+
+    GOT:
+        ROOT: 'prepared_data/GOT-10k/crop511'
+        ANNO: 'prepared_data/GOT-10k/train.json'
+        NUM_USE: -1
+        FRAME_RANGE: 100

@@ -1,0 +1,17 @@
+{
+  "baseline.pth": {
+    "source": "models/snapshot/tail_constant_lr5e4_seed654321.bak/baseline/checkpoint_e67.pth",
+    "bytes": 4666149,
+    "sha256": "0e82502c15f2393c85bae7125d2e5f77322cb760df22db6f1df1e9f9fac332e1"
+  },
+  "nanotrackv2.pth": {
+    "source": "models/pretrained/nanotrackv2.pth",
+    "bytes": 2095829,
+    "sha256": "938a320c560fd8c8d6a148a76a072bca29c529ce16591c9a2157859ee0ecc5e1"
+  },
+  "asymtrack.pth": {
+    "source": "models/snapshot/tail_constant_lr5e4_seed654321.bak/asym/checkpoint_e76.pth",
+    "bytes": 4842689,
+    "sha256": "6dc6e3fc2b27ea32e4f4fc4071b7f3a8839c7bb3fb1a99142a2e1a4a57328eb1"
+  }
+}

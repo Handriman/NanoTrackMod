@@ -1,0 +1,55 @@
+SWEEP:
+    DATASET: GOT-10k
+    DATASET_ROOT: my_got10k
+    REPORT_DIR: reports/tail_track_param_sweep_lr5e4_seed654321
+    RESULTS_DIR: reports/tail_track_param_sweep_lr5e4_seed654321/results
+    TRACKER_PREFIX: tail_d1_sweep
+
+MODELS:
+    - LABEL: baseline
+      CONFIG: models/config/configv3_base_D1.yaml
+      CHECKPOINT: models/snapshot/tail_constant_lr5e4_seed654321.bak/baseline/checkpoint_e67.pth
+      GRID:
+          PENALTY_K: [0.04, 0.07, 0.10]
+          WINDOW_INFLUENCE: [0.25, 0.30, 0.35]
+          LR: [0.40, 0.45, 0.50]
+      FINE_DELTA:
+          PENALTY_K: 0.015
+          WINDOW_INFLUENCE: 0.025
+          LR: 0.025
+
+    - LABEL: asym
+      CONFIG: models/config/configv3_asym_D1.yaml
+      CHECKPOINT: models/snapshot/tail_constant_lr5e4_seed654321.bak/asym/checkpoint_e76.pth
+      GRID:
+          PENALTY_K: [0.13, 0.16, 0.19]
+          WINDOW_INFLUENCE: [0.45, 0.50, 0.55]
+          LR: [0.60, 0.70, 0.80]
+      FINE_DELTA:
+          PENALTY_K: 0.015
+          WINDOW_INFLUENCE: 0.025
+          LR: 0.05
+
+    - LABEL: multiban2
+      CONFIG: models/config/configv3_multiban2_D1.yaml
+      CHECKPOINT: models/snapshot/tail_constant_lr5e4_seed654321.bak/multiban2/checkpoint_e60.pth
+      GRID:
+          PENALTY_K: [0.10, 0.13, 0.16]
+          WINDOW_INFLUENCE: [0.40, 0.45, 0.50]
+          LR: [0.40, 0.45, 0.50]
+      FINE_DELTA:
+          PENALTY_K: 0.015
+          WINDOW_INFLUENCE: 0.025
+          LR: 0.025
+
+    - LABEL: multiban_lite
+      CONFIG: models/config/configv3_multiban_lite_D1.yaml
+      CHECKPOINT: models/snapshot/tail_constant_lr5e4_seed654321.bak/multiban_lite/checkpoint_e77.pth
+      GRID:
+          PENALTY_K: [0.07, 0.10, 0.13]
+          WINDOW_INFLUENCE: [0.40, 0.45, 0.50]
+          LR: [0.45, 0.50, 0.55]
+      FINE_DELTA:
+          PENALTY_K: 0.015
+          WINDOW_INFLUENCE: 0.025
+          LR: 0.025

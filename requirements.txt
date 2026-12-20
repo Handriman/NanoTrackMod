@@ -1,0 +1,15 @@
+# Install a PyTorch build suitable for your CPU/CUDA environment first.
+torch>=2.3
+numpy
+opencv-python
+yacs
+PyYAML
+tqdm
+tensorboard
+matplotlib
+Pillow
+scipy
+colorama
+six
+Cython>=3
+setuptools

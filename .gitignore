@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Local environments and IDEs
+.venv/
+venv/
+env/
+.env
+.env.*
+.idea/
+.vscode/
+*.swp
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datasets and generated training data
+/my_got10k/
+/prepared_data/
+/data/
+/datasets/
+
+# Training/evaluation artifacts
+logs/
+reports/
+visualizations/
+results/
+article_results/
+*.log
+*.csv
+
+# Large local model artifacts. Keep small/documented configs in Git.
+models/snapshot/*
+models/pretrained/*
+models/**/*.onnx
+*.pth
+*.pt
+*.ckpt
+
+# Local media and generated exports
+/minimal_tracking.zip
+/got10k/baseline_profile_*.json
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+
+# OS files
+.DS_Store
+Thumbs.db

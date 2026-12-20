@@ -1,0 +1,29 @@
+BACKBONE:
+  TYPE: mobilenetv3_small
+  KWARGS:
+    used_layers:
+    - 4
+ADJUST:
+  ADJUST: true
+  TYPE: AdjustLayer
+  KWARGS:
+    in_channels: 64
+    out_channels: 64
+BAN:
+  BAN: true
+  TYPE: DepthwiseBANV2
+  KWARGS:
+    in_channels: 64
+    out_channels: 64
+POINT:
+  STRIDE: 16
+TRACK:
+  TYPE: NanoTracker
+  WINDOW_INFLUENCE: 0.49
+  PENALTY_K: 0.15
+  LR: 0.385
+  EXEMPLAR_SIZE: 127
+  INSTANCE_SIZE: 255
+  BASE_SIZE: 7
+  CONTEXT_AMOUNT: 0.5
+  OUTPUT_SIZE: 16

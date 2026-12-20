@@ -1,0 +1,193 @@
+{
+  "description": "Explicit architecture/config/checkpoint registry. No latest-file or best-AO guessing. Paths relative to repository root. Review controlled cohort training assumptions before publication.",
+  "tracking_options": {
+    "sr-threshold": 0.5,
+    "lost-iou": 0.1,
+    "lost-min-frames": 5,
+    "small-area": 0.005,
+    "large-area": 0.05,
+    "motion-low": 0.2,
+    "motion-high": 0.5,
+    "scale-log": 0.1823215567939546
+  },
+  "models": [
+    {
+      "model_id": "original_v3",
+      "config": "models/config/configv3.yaml",
+      "checkpoint": "models/pretrained/nanotrackv3.pth",
+      "comparison_group": "external",
+      "selection_rule": "Published external reference checkpoint; original training conditions differ"
+    },
+    {
+      "model_id": "baseline",
+      "config": "models/config/configv3_base_D1.yaml",
+      "checkpoint": "models/snapshot/baseline_3/checkpoint_e53.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection",
+      "history": {
+        "epoch_csv": [
+          "reports/baseline_3/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/baseline_3/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "multiban2",
+      "config": "models/config/configv3_multiban2_D1.yaml",
+      "checkpoint": "models/snapshot/multiban2_D1_seed123456/checkpoint_e52.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection",
+      "history": {
+        "epoch_csv": [
+          "reports/multiban2_D1_seed123456/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/multiban2_D1_seed123456/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "multiban_lite",
+      "config": "models/config/configv3_multiban_lite_D1.yaml",
+      "checkpoint": "models/snapshot/multiban_lite_joint60_seed123456/checkpoint_e60.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection",
+      "history": {
+        "epoch_csv": [
+          "reports/multiban_lite_joint60_seed123456/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/multiban_lite_joint60_seed123456/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "head_se",
+      "config": "models/config/configv3_SE_D1.yaml",
+      "checkpoint": "models/snapshot/baseline_head_se_D1/checkpoint_e59.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection",
+      "history": {
+        "epoch_csv": [
+          "reports/head_se_D1/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/head_se_D1/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "asym",
+      "config": "models/config/configv3_asym_D1.yaml",
+      "checkpoint": "models/snapshot/asym_nanotrack_ban_D1_qkstable/checkpoint_e57.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection"
+    },
+    {
+      "model_id": "et",
+      "config": "models/config/configv3_ET_D1.yaml",
+      "checkpoint": "models/snapshot/et_d1_full_seed123456/checkpoint_e55.pth",
+      "comparison_group": "controlled",
+      "selection_rule": "Fixed selection from reports/second_series_checkpoint_selection_fresh/summary.json; validation AO, not held-out test selection",
+      "history": {
+        "epoch_csv": [
+          "reports/et_d1_full_seed123456/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/et_d1_full_seed123456/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "coordatt",
+      "config": "models/config/configv3_got10k_local_head_coordatt.yaml",
+      "checkpoint": "models/snapshot/head_coordatt_overnight/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established",
+      "history": {
+        "epoch_csv": [
+          "reports/head_coordatt_overnight/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/head_coordatt_overnight/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "coordatt_residual",
+      "config": "models/config/configv3_got10k_local_head_coordatt_residual.yaml",
+      "checkpoint": "models/snapshot/head_coordatt_residual_overnight/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established",
+      "history": {
+        "epoch_csv": [
+          "reports/head_coordatt_residual_overnight/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/head_coordatt_residual_overnight/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "msf_neck",
+      "config": "models/config/configv3_got10k_local_msf_neck.yaml",
+      "checkpoint": "models/snapshot/msf_neck_baseline/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established",
+      "history": {
+        "epoch_csv": [
+          "reports/msf_neck_baseline/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/msf_neck_baseline/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "backbone_large_s16",
+      "config": "models/config/configv3_got10k_local_backbone_large_s16.yaml",
+      "checkpoint": "models/snapshot/backbone_large_s16_overnight/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established"
+    },
+    {
+      "model_id": "head_se_legacy",
+      "config": "models/config/configv3_got10k_local_head_se.yaml",
+      "checkpoint": "models/snapshot/head_se_overnight/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established",
+      "history": {
+        "epoch_csv": [
+          "reports/head_se_overnight/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/head_se_overnight/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "baseline_d2",
+      "config": "models/config/configv3_base_D2.yaml",
+      "checkpoint": "models/snapshot/baseline_2/checkpoint_e49.pth",
+      "comparison_group": "overview",
+      "selection_rule": "Fixed e49 from historical training run; training comparability not established",
+      "history": {
+        "epoch_csv": [
+          "reports/baseline_2/train_logs/training_metrics.csv"
+        ],
+        "events": [
+          "reports/baseline_2/train_logs/events.out.tfevents.*"
+        ]
+      }
+    },
+    {
+      "model_id": "backbone_large_s16_head_se",
+      "config": "models/config/configv3_got10k_local_backbone_large_s16_head_se.yaml",
+      "checkpoint": null,
+      "comparison_group": "overview",
+      "selection_rule": "No trained checkpoint registered; set checkpoint explicitly before evaluation"
+    }
+  ]
+}

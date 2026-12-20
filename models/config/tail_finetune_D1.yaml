@@ -1,0 +1,40 @@
+TAIL:
+    LR: 0.0005
+    SEED: 654321
+    MIN_EPOCH: 70
+    MAX_EPOCH: 100
+    PATIENCE: 10
+    MIN_DELTA_AO: 0.002
+    DATASET: GOT-10k
+    DATASET_ROOT: my_got10k
+    VALIDATION_NUM: 1
+    REPORT_DIR: reports/tail_constant_lr5e4_seed654321
+
+EXPERIMENTS:
+    - LABEL: baseline
+      CONFIG: models/config/configv3_base_D1.yaml
+      RESUME: models/snapshot/baseline_3/checkpoint_e59.pth
+      SNAPSHOT_DIR: models/snapshot/tail_constant_lr5e4_seed654321/baseline
+      LOG_DIR: reports/tail_constant_lr5e4_seed654321/baseline/train_logs
+      VALIDATION_DIR: reports/tail_constant_lr5e4_seed654321/baseline/validation
+
+    - LABEL: asym
+      CONFIG: models/config/configv3_asym_D1.yaml
+      RESUME: models/snapshot/asym_nanotrack_ban_D1_qkstable/checkpoint_e60.pth
+      SNAPSHOT_DIR: models/snapshot/tail_constant_lr5e4_seed654321/asym
+      LOG_DIR: reports/tail_constant_lr5e4_seed654321/asym/train_logs
+      VALIDATION_DIR: reports/tail_constant_lr5e4_seed654321/asym/validation
+
+    - LABEL: multiban2
+      CONFIG: models/config/configv3_multiban2_D1.yaml
+      RESUME: models/snapshot/multiban2_D1_seed123456/checkpoint_e59.pth
+      SNAPSHOT_DIR: models/snapshot/tail_constant_lr5e4_seed654321/multiban2
+      LOG_DIR: reports/tail_constant_lr5e4_seed654321/multiban2/train_logs
+      VALIDATION_DIR: reports/tail_constant_lr5e4_seed654321/multiban2/validation
+
+    - LABEL: multiban_lite
+      CONFIG: models/config/configv3_multiban_lite_D1.yaml
+      RESUME: models/snapshot/multiban_lite_joint60_seed123456/checkpoint_e60.pth
+      SNAPSHOT_DIR: models/snapshot/tail_constant_lr5e4_seed654321/multiban_lite
+      LOG_DIR: reports/tail_constant_lr5e4_seed654321/multiban_lite/train_logs
+      VALIDATION_DIR: reports/tail_constant_lr5e4_seed654321/multiban_lite/validation

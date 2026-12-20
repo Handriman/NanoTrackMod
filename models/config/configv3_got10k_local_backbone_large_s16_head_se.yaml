@@ -1,0 +1,101 @@
+META_ARC: "nanotrack"
+
+BACKBONE:
+    TYPE: "mobilenetv3_large_s16"
+    KWARGS:
+        used_layers:  [4]
+    PRETRAINED: "./models/pretrained/mobilenetv3_large.pth"
+    TRAIN_LAYERS:  ['features']
+    TRAIN_EPOCH: 10
+    LAYERS_LR: 0.1
+
+ADJUST:
+    ADJUST: True
+    TYPE: 'AdjustLayer'
+    KWARGS:
+        in_channels:  112
+        out_channels: 112
+
+BAN:
+    BAN: True
+    TYPE: DepthwiseBANSE
+    KWARGS:
+        in_channels:  112
+        out_channels: 112
+
+CUDA: True
+
+POINT:
+    STRIDE: 16
+TRACK:
+    TYPE: 'NanoTracker'
+    WINDOW_INFLUENCE: 0.455
+    PENALTY_K: 0.138
+    LR: 0.348
+    EXEMPLAR_SIZE: 127
+    INSTANCE_SIZE: 255
+    BASE_SIZE:  7
+    CONTEXT_AMOUNT: 0.5
+    OUTPUT_SIZE: 15
+
+TRAIN:
+    EPOCH: 50
+    START_EPOCH: 0
+    BATCH_SIZE: 64
+    NUM_WORKERS: 8
+    AMP: True
+    CUDNN_BENCHMARK: True
+    NON_BLOCKING: True
+    TENSORBOARD_INTERVAL: 100
+    TIMING_INTERVAL: 100
+    BASE_LR: 0.005
+    CLS_WEIGHT: 1.0
+    LOC_WEIGHT: 1.0
+    NUM_CONVS: 4
+    BASE_SIZE: 7
+    OUTPUT_SIZE: 15
+    RESUME: ''
+    PRETRAINED: ''
+    SNAPSHOT_DIR: './models/snapshot/backbone_large_s16_head_se_v1'
+
+    LR:
+        TYPE: 'log'
+        KWARGS:
+            start_lr: 0.005
+            end_lr: 0.0005
+    LR_WARMUP:
+        TYPE: 'step'
+        EPOCH: 5
+        KWARGS:
+            start_lr: 0.001
+            end_lr: 0.005
+            step: 1
+
+DATASET:
+    NAMES:
+    - 'GOT'
+
+    VIDEOS_PER_EPOCH: 400000
+
+    TEMPLATE:
+        SHIFT: 4
+        SCALE: 0.05
+        BLUR: 0.0
+        FLIP: 0.0
+        COLOR: 1.0
+
+    SEARCH:
+        SHIFT: 64
+        SCALE: 0.18
+        BLUR: 0.2
+        FLIP: 0.0
+        COLOR: 1.0
+
+    NEG: 0.2
+    GRAY: 0.0
+
+    GOT:
+        ROOT: 'prepared_data/GOT-10k/crop511'
+        ANNO: 'prepared_data/GOT-10k/train.json'
+        FRAME_RANGE: 50
+        NUM_USE: -1
